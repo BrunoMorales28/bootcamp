@@ -1,5 +1,7 @@
 import { createServer } from "node:http"
 
+const port = Number(process.env.PORT ?? 3000)
+
 const server = createServer((request, response) => {
 
 
@@ -14,11 +16,12 @@ const server = createServer((request, response) => {
 
                 response.end(JSON.stringify({ message: "Server working", status: "Alive", uptimeSeconds: process.uptime() }))
                 return
-            default:
-                response.writeHead(404, { "Content-Type": "application/json" })
-                response.end(JSON.stringify({ message: "Nothing found", uptimeSeconds: process.uptime() }))
+
         }
     }
+
+    response.writeHead(404, { "Content-Type": "application/json" })
+    response.end(JSON.stringify({ message: "Nothing found", uptimeSeconds: process.uptime() }))
 })
 
-server.listen(Number(process.env.PORT ?? 3000), () => { console.log("Bootcamp server running on port ", (process.env.PORT) ?? 3000) })
+server.listen(port, () => { console.log("Bootcamp server running on port ", port) })
